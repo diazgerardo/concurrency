@@ -1,0 +1,37 @@
+version: 2
+updates:
+  # Main Maven modules
+  - package-ecosystem: "maven"
+    directory: "/"                      # Root POM or parent POM
+    schedule:
+      interval: "weekly"                # Check once a week
+      day: "monday"                     # (optional) run every Monday
+      time: "09:00"                     # UTC time
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "diazgerardo"          # optional
+    ignore:
+      - dependency-name: "org.springframework.boot"
+        versions: ["3.x.x"]             # skip Spring Boot major upgrades
+
+  # Example for a submodule (if you have multiple)
+  - package-ecosystem: "maven"
+    directory: "/appointments-be"       # adjust to your module path
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+#  - package-ecosystem: "maven"
+#    directory: "/appointments-fe"       # another module, if exists
+#    schedule:
+#      interval: "weekly"
+#    open-pull-requests-limit: 5
+
+ # Optional: keep GitHub Actions up to date
+ #  - package-ecosystem: "github-actions"
+ #   directory: "/"
+ #   schedule:
+ #     interval: "monthly"
